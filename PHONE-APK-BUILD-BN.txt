@@ -1,0 +1,29 @@
+মস্তাক বিজনেস — শুধু Android ফোন দিয়ে APK Build
+
+এই ZIP-এ Android Studio source project এবং GitHub Actions workflow আছে।
+এটি নিজে APK নয়। GitHub-এর বিনামূল্যের Actions runner অনলাইনে APK build করবে।
+
+যা লাগবে:
+- Android ফোন ও ইন্টারনেট
+- GitHub account
+
+ধাপ:
+1. ZIP ফাইলটি ফোনে Download করে Extract করুন।
+2. Chrome-এ https://github.com খুলে Sign in করুন বা account তৈরি করুন।
+3. New repository তৈরি করুন। নাম দিন MustakBusiness। Public বা Private—যেকোনোটি হতে পারে।
+4. Extract করা ফোল্ডারের ভেতরের সব project file/folder repository-তে upload করুন। ZIP ফাইলটি একা upload করবেন না।
+5. গুরুত্বপূর্ণ: .github/workflows/build-apk.yml ফাইলটিও upload হতে হবে। GitHub-এ repository-র Add file > Create new file ব্যবহার করে path হিসেবে .github/workflows/build-apk.yml লিখে workflow ফাইলের সম্পূর্ণ লেখা paste করা যায়।
+6. Commit changes করুন।
+7. Repository-তে Actions tab খুলুন। "Build Mustak Business APK" workflow নির্বাচন করুন।
+8. Run workflow চাপুন এবং আবার Run workflow দিয়ে নিশ্চিত করুন।
+9. Build শেষ হলে সবুজ Success দেখাবে। সেই run খুলে নিচে Artifacts থেকে Mustak-Business-debug-APK ডাউনলোড করুন।
+10. ZIP artifact Extract করে app-debug.apk খুলুন। Android চাইলে Chrome/Files-এর জন্য Install unknown apps অনুমতি দিন, তারপর Install চাপুন।
+
+সমস্যা হলে:
+- Actions-এ লাল Failed হলে run খুলে Build debug APK অংশের error log দেখুন।
+- APK প্রথমবার ইনস্টল করার সময় Android নিরাপত্তা সতর্কতা দেখাতে পারে।
+- এটি debug APK; Play Store release-এর জন্য signed release build আলাদা।
+
+ডেটা:
+- অ্যাপের ডেটা WebView local storage-এ থাকে। অ্যাপের ডেটা Clear বা Uninstall করলে হারাতে পারে।
+- অ্যাপের JSON Backup নিয়মিত সংরক্ষণ করুন।
